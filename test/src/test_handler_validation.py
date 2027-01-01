@@ -3,7 +3,6 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.requests import Request
 from fastapi.responses import Response as FastApiResponse
 from fastapi.testclient import TestClient
-from httpx import Response as HttpxResponse
 from jder_fastapi.handlers import request_validation_exception_handler
 from jder_fastapi.responses.error import ResponseError
 from jder_fastapi.responses.json import (
@@ -38,7 +37,7 @@ client: TestClient = TestClient(app)
 
 
 def test_success():
-    res: HttpxResponse = client.get("/items/1")
+    res = client.get("/items/1")
     assert res.status_code == 200
 
     json: JsonResponse[Data] = JsonResponse[Data].model_validate(res.json())
@@ -51,7 +50,7 @@ def test_success():
 
 
 def test_failure():
-    res: HttpxResponse = client.get("/items/abc")
+    res = client.get("/items/abc")
     assert res.status_code == 400
 
     json: JsonResponse[Data] = JsonResponse[Data].model_validate(res.json())

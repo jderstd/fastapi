@@ -5,6 +5,10 @@ pkg := "package"
 
 # Default action
 _:
+    just check
+
+# Check the code
+check:
     just fmt
     just lint
     just type
