@@ -1,7 +1,6 @@
 from fastapi import FastAPI
 from fastapi.responses import Response as FastApiResponse
 from fastapi.testclient import TestClient
-from httpx import Response as HttpxResponse
 from jder_fastapi.responses import CreateResponseOptions, createResponse
 
 app: FastAPI = FastAPI()
@@ -29,13 +28,13 @@ client: TestClient = TestClient(app)
 
 
 def test_index():
-    res: HttpxResponse = client.get("/")
+    res = client.get("/")
     assert res.status_code == 201
     assert res.headers["Content-Type"] == "text/plain"
     assert res.text == "Hello, World!"
 
 
 def test_header():
-    res: HttpxResponse = client.get("/header")
+    res = client.get("/header")
     assert res.status_code == 200
     assert res.headers["X-Test"] == "test"

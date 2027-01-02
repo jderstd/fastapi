@@ -200,8 +200,7 @@ app: FastAPI = FastAPI()
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
-    req: Request,
-    exc: RequestValidationError
+    req: Request, exc: RequestValidationError
 ) -> Response:
     return request_validation_exception_handler(req, exc)
 ```

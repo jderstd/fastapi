@@ -15,6 +15,7 @@ from jder_fastapi.responses.json import createJsonResponse
 
 app: FastAPI = FastAPI()
 
+
 @app.get("/")
 async def route() -> Response:
     return createJsonResponse()

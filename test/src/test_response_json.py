@@ -3,7 +3,6 @@ from typing import Any
 from fastapi import FastAPI
 from fastapi.responses import Response as FastApiResponse
 from fastapi.testclient import TestClient
-from httpx import Response as HttpxResponse
 from jder_fastapi.responses.json import (
     CreateJsonFailureResponseOptions,
     JsonResponse,
@@ -62,7 +61,7 @@ client: TestClient = TestClient(app)
 
 
 def test_index():
-    res: HttpxResponse = client.get("/")
+    res = client.get("/")
 
     assert res.status_code == 200
 
@@ -72,7 +71,7 @@ def test_index():
 
 
 def test_fail():
-    res: HttpxResponse = client.get("/fail")
+    res = client.get("/fail")
 
     assert res.status_code == 400
 
@@ -90,7 +89,7 @@ def test_fail():
 
 
 def test_server_error():
-    res: HttpxResponse = client.get("/server")
+    res = client.get("/server")
 
     assert res.status_code == 500
 
@@ -106,7 +105,7 @@ def test_server_error():
 
 
 def test_header():
-    res: HttpxResponse = client.get("/header")
+    res = client.get("/header")
 
     assert res.status_code == 200
 
